@@ -1,77 +1,60 @@
+book_collection = []
+# Add a book
+def add_book(title, author):
 
-def book_manager():
-    books = []
+    for book in book_collection:
+        if book["title"].lower() == title.lower():
+            print("Book already exists")
+            return
+    book = {
+        "title": title,
+        "author": author
+    }
+    book_collection.append(book)
+    print("Book added successfully")
 
-    while True:
-        command = input("\nEnter your command: ").strip()
+# Remove a book
+def remove_book(title):
 
-        if command.upper() == "EXIT":
-            print("Exiting book manager.")
-            break
+    for book in book_collection:
+        if book["title"].lower() == title.lower():
+            book_collection.remove(book)
+            print("Book removed successfully")
+            return
+    print("Book not found")
 
-        parts = command.split(" ", 1)
 
-        if len(parts) < 2:
-            print("Invalid input. Please use ADD, REMOVE, or SEARCH followed by the book title and author.")
-            continue
+# Search for a book
+def search_book(title):
+    for book in book_collection:
+        if book["title"].lower() == title.lower():
+            print(f"Book found: {book['title']} by {book['author']}")
+            return
+    print("Book not found")
 
-        action = parts[0].upper()
-        details = parts[1].strip()
+# Main program
+while True:
+    command = input("\nEnter command: ").strip()
 
-        if action == "ADD":
-            if "," not in details:
-                print("Invalid input. Please use ADD, REMOVE, or SEARCH followed by the book title and author.")
-                continue
+    if command.upper() == "EXIT":
+        print("Goodbye!")
+        break
+    elif command.upper().startswith("ADD "):
+        details = command[4:]
 
+        if "," in details:
             title, author = details.split(",", 1)
-            title = title.strip()
-            author = author.strip()
-
-            if not title or not author:
-                print("Invalid input. Please use ADD, REMOVE, or SEARCH followed by the book title and author.")
-                continue
-
-            found = False
-
-            for book in books:
-                if book["title"].lower() == title.lower():
-                    found = True
-                    break
-
-            if found:
-                print("Book already exists.")
-            else:
-                book = {"title": title, "author": author}
-                books.append(book)
-                print("Book added successfully.")
-
-        elif action == "REMOVE":
-            found = False
-
-            for book in books:
-                if book["title"].lower() == details.lower():
-                    books.remove(book)
-                    found = True
-                    print("Book removed successfully.")
-                    break
-
-            if not found:
-                print("Book not found")
-
-        elif action == "SEARCH":
-            found = False
-
-            for book in books:
-                if book["title"].lower() == details.lower():
-                    print(f"Book found: {book['title']} by {book['author']}")
-                    found = True
-                    break
-
-            if not found:
-                print("Book not found")
-
+            add_book(title.strip(), author.strip())
         else:
-            print("Invalid input. Please use ADD, REMOVE, or SEARCH followed by the book title and author.")
+            print("Invalid input.")
 
+    elif command.upper().startswith("REMOVE "):
+        title = command[7:]
+        remove_book(title.strip())
 
-book_manager()
+    elif command.upper().startswith("SEARCH "):
+        title = command[7:]
+        search_book(title.strip())
+
+    else:
+        print("Invalid input. Please use ADD, REMOVE, or SEARCH followed by the book title and author.")
